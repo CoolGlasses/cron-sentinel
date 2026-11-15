@@ -1,0 +1,12 @@
+{
+  "name": "cron-sentinel-service",
+  "version": "0.1.0",
+  "description": "Off-site WP-Cron watcher: polls WordPress sites, detects missed schedules and broken loopbacks, alerts from outside, and can trigger a signed rescue.",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js"
+  }
+}
