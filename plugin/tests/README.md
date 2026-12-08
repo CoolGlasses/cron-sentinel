@@ -7,7 +7,7 @@ no build step; it is verified by:
    (clean under PHP 8.3).
 2. **Payload contract:** the status payload built by
    `cs_status_payload()` must match the shapes in
-   `fixtures/heartbeat-payloads.json` at the repo root — the same
+   `service/test/fixtures/heartbeat-payloads.json` — the same
    fixtures the service's automated tests consume. If the plugin's
    payload shape changes, update the fixtures and the service tests
    together.

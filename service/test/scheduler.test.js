@@ -10,7 +10,7 @@ const { Scheduler } = require('../src/scheduler');
 
 const CONFIG = { pollIntervalSec: 300, heartbeatStaleMin: 20, overdueGraceMin: 10, alertCooldownMin: 60 };
 const MIN = 60_000;
-const fixtures = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'fixtures', 'heartbeat-payloads.json'), 'utf8'));
+const fixtures = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'heartbeat-payloads.json'), 'utf8'));
 
 function tmpStore() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cs-sched-'));

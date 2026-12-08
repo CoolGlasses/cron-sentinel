@@ -10,7 +10,7 @@ const { createServer } = require('../src/server');
 const { buildHeaders } = require('../src/hmac');
 
 const CONFIG = { port: 0, adminToken: 'admin-test-token', pollIntervalSec: 300, heartbeatStaleMin: 20, overdueGraceMin: 10, alertCooldownMin: 60 };
-const fixtures = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'fixtures', 'heartbeat-payloads.json'), 'utf8'));
+const fixtures = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'heartbeat-payloads.json'), 'utf8'));
 
 async function boot(t, fetchImpl) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cs-server-'));

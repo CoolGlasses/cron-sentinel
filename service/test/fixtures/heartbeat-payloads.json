@@ -1,0 +1,36 @@
+{
+  "comment": "Example plugin -> service heartbeat payloads, matching the payload the WordPress plugin builds in cs_status_payload(). The service tests use these as fixtures. Shared secret for the HMAC test vectors below is 'test-secret-123'.",
+  "healthy": {
+    "site_url": "https://example.com",
+    "wp_version": "6.7.1",
+    "plugin_version": "0.1.0",
+    "sent_at": "2026-11-15T12:00:00Z",
+    "last_cron_run_at": 1763200000,
+    "cron": { "total_events": 12, "overdue_events": 0, "overdue_since": null, "next_due_at": 1763200300, "overdue_hooks": {} },
+    "loopback": { "ok": true, "checked_at": 1763199950, "detail": "HTTP 200" },
+    "orphaned_future_posts": [],
+    "rescue_enabled": true
+  },
+  "overdue": {
+    "site_url": "https://shop.example.com",
+    "wp_version": "6.7.1",
+    "plugin_version": "0.1.0",
+    "sent_at": "2026-11-15T12:00:00Z",
+    "last_cron_run_at": 1763180000,
+    "cron": { "total_events": 9, "overdue_events": 2, "overdue_since": 1763187200, "next_due_at": 1763200500, "overdue_hooks": { "publish_future_post": 1, "woocommerce_cleanup_sessions": 1 } },
+    "loopback": { "ok": true, "checked_at": 1763199950, "detail": "HTTP 200" },
+    "orphaned_future_posts": [ { "id": 123, "scheduled_for": 1763187600 } ],
+    "rescue_enabled": true
+  },
+  "loopback_broken": {
+    "site_url": "https://broken.example.com",
+    "wp_version": "6.7.1",
+    "plugin_version": "0.1.0",
+    "sent_at": "2026-11-15T12:00:00Z",
+    "last_cron_run_at": 1763100000,
+    "cron": { "total_events": 4, "overdue_events": 4, "overdue_since": 1763100000, "next_due_at": null, "overdue_hooks": { "publish_future_post": 2, "cron_sentinel_tick": 2 } },
+    "loopback": { "ok": false, "checked_at": 1763199950, "detail": "cURL error 7: Failed to connect" },
+    "orphaned_future_posts": [],
+    "rescue_enabled": false
+  }
+}

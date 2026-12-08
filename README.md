@@ -161,8 +161,9 @@ known-answer vectors + heartbeat intake end-to-end, the signed
 rescue path, and the email notifier against a scripted fake SMTP
 server (full command transcript, AUTH flows, STARTTLS modes,
 refusals, timeouts). Example heartbeat payloads live in
-`fixtures/heartbeat-payloads.json` and are the same fixtures the
-plugin side documents (`plugin/tests/`).
+`service/test/fixtures/heartbeat-payloads.json` — inside the service
+tree, so the service suite is self-contained — and are the same
+fixtures the plugin side documents (`plugin/tests/`).
 
 The plugin is plain PHP with no build step; `php -l` is clean
 (PHP 8.3). There is no PHPUnit harness in v0.1 — see
@@ -175,6 +176,6 @@ plugin/cron-sentinel/   the WordPress plugin (single file)
 plugin/tests/           payload contract + manual test notes
 service/src/            sentinel: store, rules, scheduler, server, client, notifiers, hmac
 service/test/           node --test suites
-fixtures/               example heartbeat payloads (shared)
+service/test/fixtures/  example heartbeat payloads (shared)
 docs/LISTING.md         wordpress.org listing draft + paid tiers
 ```
