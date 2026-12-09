@@ -1,8 +1,8 @@
 === Cron Sentinel ===
-Contributors: coolglasses
+Contributors: coacha810, coolglasses
 Tags: cron, wp-cron, missed schedule, monitoring, scheduled posts
 Requires at least: 5.8
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 0.1.0
 License: GPLv2 or later
@@ -22,6 +22,20 @@ This plugin is the sensor for the Cron Sentinel service, which watches your cron
 * Optional, owner-enabled rescue: the sentinel can trigger due cron runs and re-queue an orphaned post, via signed requests only.
 
 The plugin is free. Watching, alerting and the multi-site dashboard are the paid sentinel service; the plugin also works with your own self-hosted sentinel instance.
+
+== Frequently Asked Questions ==
+
+= Does this replace WP-Cron plugins like WP Crontrol? =
+No — those manage cron inside the site. Cron Sentinel watches from outside, for the failures in-site tools structurally can't observe.
+
+= What data leaves my site? =
+Cron statistics (total/overdue event counts, per-hook overdue counts, oldest and next due timestamps), loopback self-test status, site URL, WordPress and plugin version, and the IDs and schedule times of orphaned future posts. No post titles, content, or visitor data. See the privacy policy linked from the plugin's project page.
+
+= Which external service does the plugin talk to? =
+Only the sentinel base URL you enter yourself in Settings → Cron Sentinel — the paid Cron Sentinel service, or your own self-hosted instance. No data is sent anywhere until you configure that URL. Heartbeats are HMAC-signed with a per-site secret generated on activation; the secret itself is never transmitted.
+
+= What is "rescue"? =
+Off by default. When you enable it, your sentinel may send signed instructions to fire due cron events or re-schedule one named orphaned post. Nothing else can be invoked.
 
 == Installation ==
 
